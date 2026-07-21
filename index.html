@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- ===================================================================
+       STUDENT EDIT ZONE 1 — PAGE TITLE
+       Change "Your Name" to your real name. This shows on the browser tab.
+  ==================================================================== -->
+  <title>Your Name — AI Business Operations Specialist</title>
+
+  <meta name="description" content="Portfolio of Your Name — AI Business Operations Specialist. Real consulting case study, automation, KPI dashboards and AI governance." />
+
+  <style>
+    /* =============  COLOUR PALETTE (edit to rebrand)  ============= */
+    :root {
+      --bg:      #0f172a;   /* page background (slate-900) */
+      --bg-soft: #1e293b;   /* card hover (slate-800) */
+      --accent:  #5eead4;   /* teal highlight */
+      --accent-soft: rgba(45,212,191,.10);
+      --bright:  #e2e8f0;   /* headings (slate-200) */
+      --light:   #cbd5e1;   /* slate-300 */
+      --body:    #94a3b8;   /* body text (slate-400) */
+      --muted:   #64748b;   /* muted (slate-500) */
+      --line:    #334155;   /* slate-700 */
+      --max:     1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* subtle spotlight glow behind the page (like the reference) */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(600px at 20% 10%, rgba(94,234,212,.06), transparent 70%);
+    }
+
+    /* =============  LAYOUT  ============= */
+    .layout { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    @media (min-width: 1024px) {
+      .layout { display: flex; justify-content: space-between; gap: 40px; }
+      .side {
+        position: sticky; top: 0; height: 100vh; width: 44%;
+        display: flex; flex-direction: column; justify-content: space-between;
+        padding: 96px 0;
+      }
+      main { width: 52%; padding: 96px 0; }
+    }
+    .side { padding: 72px 0 24px; }
+    main  { padding: 24px 0 60px; }
+
+    /* =============  SIDEBAR  ============= */
+    .open-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 700; font-size: .78rem; letter-spacing: .3px;
+      padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
+      width: fit-content;
+    }
+    .open-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(94,234,212,.25); }
+
+    .side h1 { color: var(--bright); font-size: 2.6rem; line-height: 1.1; letter-spacing: -1px; }
+    .side h2 { color: var(--bright); font-size: 1.15rem; font-weight: 500; margin-top: 12px; }
+    .side .subline { margin-top: 16px; max-width: 340px; font-size: .98rem; }
+
+    /* nav with growing indicator line */
+    nav.desktop-nav { margin-top: 40px; display: none; }
+    @media (min-width: 1024px) { nav.desktop-nav { display: block; } }
+    nav.desktop-nav a {
+      display: flex; align-items: center; padding: 10px 0;
+      font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px;
+      color: var(--muted); transition: color .15s ease;
+    }
+    nav.desktop-nav a .bar {
+      width: 32px; height: 1px; background: var(--muted); margin-right: 16px;
+      transition: all .18s ease;
+    }
+    nav.desktop-nav a:hover, nav.desktop-nav a.active { color: var(--bright); }
+    nav.desktop-nav a:hover .bar, nav.desktop-nav a.active .bar { width: 60px; background: var(--bright); }
+
+    /* social / contact links */
+    .socials { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .socials a {
+      font-size: .9rem; font-weight: 600; color: var(--light);
+      border: 1px solid var(--line); padding: 9px 16px; border-radius: 999px;
+      transition: all .15s ease;
+    }
+    .socials a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* =============  SECTIONS (right column)  ============= */
+    section { margin-bottom: 64px; scroll-margin-top: 80px; }
+    .sec-label {
+      display: none; font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.4px; color: var(--bright); margin-bottom: 20px;
+    }
+    /* on mobile show a sticky-ish section label */
+    @media (max-width: 1023px) { .sec-label { display: block; } }
+
+    .about p { color: var(--body); margin-bottom: 14px; }
+    .about p b, .about a.inline { color: var(--bright); font-weight: 600; }
+    .about a.inline:hover { color: var(--accent); }
+
+    /* target roles */
+    .roles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .role { background: var(--accent-soft); color: var(--accent); padding: 6px 13px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+
+    /* stats */
+    .stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 24px; }
+    .stat b { display: block; color: var(--accent); font-size: 1.35rem; }
+    .stat span { font-size: .8rem; color: var(--muted); }
+
+    /* =============  PROJECT LIST (hover-dim like reference)  ============= */
+    ul.plist { list-style: none; }
+    ul.plist:hover li { opacity: .5; }        /* dim all on hover... */
+    ul.plist li:hover { opacity: 1; }         /* ...except the hovered one */
+    ul.plist li { transition: opacity .2s ease; margin-bottom: 8px; }
+
+    .card {
+      position: relative; display: grid; gap: 6px;
+      padding: 18px; border-radius: 10px;
+      transition: background .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { background: rgba(30,41,59,.5); box-shadow: inset 0 1px 0 0 rgba(148,163,184,.1), 0 10px 30px -15px rgba(2,12,27,.7); }
+    @media (min-width: 640px) {
+      .card { grid-template-columns: 130px 1fr; gap: 20px; padding: 18px 22px; }
+    }
+    .card .when { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); padding-top: 4px; }
+    .card h3 { color: var(--bright); font-size: 1.02rem; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card:hover h3 { color: var(--accent); }
+    .card p { color: var(--body); font-size: .92rem; margin-top: 4px; }
+    .card .view { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 600; font-size: .85rem; }
+    .card .view:hover { text-decoration: underline; }
+    .locked-tag { display: inline-block; margin-top: 12px; font-size: .72rem; font-weight: 600; color: var(--muted); }
+    .ribbon { font-size: .64rem; font-weight: 800; letter-spacing: .4px; background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+
+    /* =============  SKILLS  ============= */
+    .skillgroup { margin-bottom: 20px; }
+    .skillgroup h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { background: var(--accent-soft); color: var(--accent); padding: 6px 13px; border-radius: 999px; font-size: .82rem; font-weight: 600; }
+
+    /* =============  CONTACT  ============= */
+    .contact h3 { color: var(--bright); font-size: 1.5rem; margin-bottom: 12px; }
+    .contact .btn {
+      display: inline-block; margin-top: 8px; color: var(--accent);
+      border: 1px solid var(--accent); padding: 14px 28px; border-radius: 8px;
+      font-weight: 600; transition: background .15s ease;
+    }
+    .contact .btn:hover { background: var(--accent-soft); }
+    .foot { margin-top: 40px; font-size: .82rem; color: var(--muted); }
+    .foot a { color: var(--light); font-weight: 600; }
+    .foot a:hover { color: var(--accent); }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- =================================================================
+         STUDENT EDIT ZONE 2 — SIDEBAR (name, title, nav, contact links)
+         - Change your name, title and one-line subline.
+         - Update the 3 contact links (email, LinkedIn, CV).
+    ================================================================== -->
+    <header class="side">
+      <div>
+        <span class="open-badge"><span class="dot"></span> Open to work</span>
+        <h1>Your Name</h1>
+        <h2>AI Business Operations Specialist</h2>
+        <p class="subline">I help small businesses run leaner with process mapping, automation, KPI dashboards &amp; AI governance.</p>
+
+        <nav class="desktop-nav">
+          <a href="#about"><span class="bar"></span>About</a>
+          <a href="#projects"><span class="bar"></span>Projects</a>
+          <a href="#skills"><span class="bar"></span>Skills</a>
+          <a href="#contact"><span class="bar"></span>Contact</a>
+        </nav>
+      </div>
+
+      <div class="socials">
+        <a href="mailto:youremail@example.com">✉️ Email me</a>
+        <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a href="cv.pdf" target="_blank" rel="noopener">📄 My CV</a>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ===============================================================
+           STUDENT EDIT ZONE 3 — ABOUT (aim for ~150 words)
+      ============================================================ -->
+      <section id="about" class="about">
+        <p class="sec-label">About</p>
+        <p>
+          I'm an <b>AI Business Operations Specialist</b> trained through JesTech Academy,
+          where I learned to diagnose real business problems and solve them with AI and
+          automation. Across a 12-week live consulting engagement for
+          <b>Brightpath Health Clinic</b> — a five-location healthcare business — I audited
+          operations, mapped processes, proposed automations, built a KPI dashboard, and set
+          up an AI governance framework.
+        </p>
+        <p>
+          <!-- Write your own ~150-word story here. Keep it warm and human. -->
+          I bring structure, curiosity and practical AI fluency to operations, business
+          analysis and project coordination roles — and I can show measurable value, not just
+          completed tasks.
+        </p>
+
+        <div class="roles">
+          <span class="role">AI Operations Specialist</span>
+          <span class="role">AI Business Analyst</span>
+          <span class="role">AI Adoption Coordinator</span>
+          <span class="role">Business Operations Coordinator</span>
+          <span class="role">Operations Analyst</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>12</b><span>week AI ops training</span></div>
+          <div class="stat"><b>Live</b><span>client case study</span></div>
+          <div class="stat"><b>10</b><span>consulting deliverables</span></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STUDENT EDIT ZONE 4 — PROJECTS (Brightpath case study)
+           Unlock a card when you finish that week's work:
+             1. Replace the <span class="locked-tag">…</span> line with:
+                <a class="view" href="your-file.pdf" target="_blank" rel="noopener">View report →</a>
+             2. Upload that PDF to the repo.
+           The Week 2 card is already unlocked as a live example.
+      ============================================================ -->
+      <section id="projects">
+        <p class="sec-label">Projects</p>
+        <ul class="plist">
+
+          <li><div class="card">
+            <div class="when">Week 2</div>
+            <div>
+              <h3>Brightpath Business Audit</h3>
+              <p>Diagnosed 5 operational inefficiencies and quantified the lost revenue behind each one.</p>
+              <a class="view" href="brightpath-audit.pdf" target="_blank" rel="noopener">View report →</a>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 5</div>
+            <div>
+              <h3>Project Charter</h3>
+              <p>Scope, goals, stakeholders and timeline for the Brightpath improvement project.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 6</div>
+            <div>
+              <h3>Business Analysis Report</h3>
+              <p>SWOT analysis and stakeholder matrix that pinpoint root causes and opportunities.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 7</div>
+            <div>
+              <h3>Process Map</h3>
+              <p>Mapped a core clinic workflow end to end to expose bottlenecks and handoffs.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 7</div>
+            <div>
+              <h3>Automation Proposal</h3>
+              <p>Proposed a workflow automation (Zapier) with projected time and cost savings.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 7</div>
+            <div>
+              <h3>AI Governance Register <span class="ribbon">⭐ Standout</span></h3>
+              <p>A register documenting AI risks, controls and regulatory awareness — a skill most candidates don't have.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 9</div>
+            <div>
+              <h3>Business KPI Dashboard</h3>
+              <p>A live Looker Studio dashboard tracking the metrics that matter to leadership.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 9</div>
+            <div>
+              <h3>Vendor Evaluation Scorecard + Exec Memo <span class="ribbon">⭐ Standout</span></h3>
+              <p>Due-diligence scorecard comparing vendors, with an executive memo recommending a decision.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 10</div>
+            <div>
+              <h3>Executive Presentation</h3>
+              <p>A board-ready deck presenting findings and recommendations to clinic leadership.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+          <li><div class="card">
+            <div class="when">Week 12</div>
+            <div>
+              <h3>Capstone Project</h3>
+              <p>The full Brightpath engagement, integrated into one end-to-end consulting portfolio.</p>
+              <span class="locked-tag">🔒 Coming soon</span>
+            </div>
+          </div></li>
+
+        </ul>
+      </section>
+
+      <!-- ===============================================================
+           STUDENT EDIT ZONE 5 — SKILLS
+           Keep the ones you can genuinely speak to; add anything from a
+           previous role that's relevant.
+      ============================================================ -->
+      <section id="skills">
+        <p class="sec-label">Skills</p>
+        <div class="skillgroup">
+          <h4>Business &amp; Operations</h4>
+          <div class="chips">
+            <span class="chip">Business Process Mapping</span>
+            <span class="chip">Stakeholder Management</span>
+            <span class="chip">SWOT Analysis</span>
+            <span class="chip">Project Coordination</span>
+            <span class="chip">Change Management</span>
+            <span class="chip">Vendor Due Diligence</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>AI &amp; Automation</h4>
+          <div class="chips">
+            <span class="chip">AI Adoption &amp; Implementation</span>
+            <span class="chip">Workflow Automation (Zapier)</span>
+            <span class="chip">AI Governance &amp; Risk</span>
+            <span class="chip">Prompt Engineering</span>
+            <span class="chip">AI Prompt Library</span>
+            <span class="chip">AI Workflow Templates</span>
+          </div>
+        </div>
+        <div class="skillgroup">
+          <h4>Data &amp; Communication</h4>
+          <div class="chips">
+            <span class="chip">KPI Dashboard Design (Looker Studio)</span>
+            <span class="chip">Data-Driven Decision Making</span>
+            <span class="chip">Executive Communication</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STUDENT EDIT ZONE 6 — CONTACT (update email + year)
+      ============================================================ -->
+      <section id="contact" class="contact">
+        <p class="sec-label">Contact</p>
+        <h3>Let's talk</h3>
+        <p>Looking for someone who can bring AI and order to your operations? I'd love to hear about the role.</p>
+        <a class="btn" href="mailto:youremail@example.com">Say hello</a>
+
+        <p class="foot">
+          Built by Your Name ·
+          <a href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a> ·
+          Trained at JesTech Academy · © 2026
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Small script: highlights the nav item for the section you're viewing. -->
+  <script>
+    const navLinks = document.querySelectorAll('nav.desktop-nav a');
+    const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => s && spy.observe(s));
+  </script>
+</body>
+</html>
